@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Grade Calculator</title>
+  <style>
+    body {
+      background-color: #fff7fa;
+      font-family: "Poppins", sans-serif;
+      color: #4b2c2c;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #ffe6ef;
+      border: 2px solid #f3b5c9;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 380px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #a8416b;
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 10px 0 5px;
+      font-weight: 500;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #f5c6d6;
+      border-radius: 10px;
+      background-color: #fff;
+      font-size: 0.95em;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: #e5739e;
+      box-shadow: 0 0 6px #f3b5c9;
+    }
+
+    .grades {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px; /* added more breathing room */
+      margin-top: 15px;
+      margin-bottom: 10px;
+    }
+
+    .subject-box {
+      background-color: #fffdfd;
+      border: 1px solid #f8cbdc;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 2px 5px rgba(255, 182, 193, 0.2);
+    }
+
+    button {
+      background-color: #f19ab4;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 1em;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #e5739e;
+      transform: scale(1.05);
+    }
+
+    .result-box {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 20px;
+      border: 1px solid #f3b5c9;
+      text-align: left;
+    }
+
+    .highlight {
+      background-color: #fff4f7;
+      border: 1px solid #f7b9cd;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-align: center;
+      color: #a8416b;
+      margin-top: 10px;
+    }
+
+    .name {
+      font-weight: 600;
+      color: #a8416b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎀 Student Grade Calculator 🎀</h1>
+
+    <label>First Name</label>
+    <input type="text" id="firstName" placeholder="Enter first name" />
+
+    <label>Last Name</label>
+    <input type="text" id="lastName" placeholder="Enter last name" />
+
+    <p style="margin-top:15px;font-weight:500;">Enter your grades:</p>
+    <div class="grades">
+      <div class="subject-box"><input type="number" id="science" placeholder="Science" /></div>
+      <div class="subject-box"><input type="number" id="math" placeholder="Math" /></div>
+      <div class="subject-box"><input type="number" id="english" placeholder="English" /></div>
+      <div class="subject-box"><input type="number" id="filipino" placeholder="Filipino" /></div>
+      <div class="subject-box"><input type="number" id="ict" placeholder="ICT" /></div>
+      <div class="subject-box"><input type="number" id="pe" placeholder="PE" /></div>
+    </div>
+
+    <button onclick="calculateGWA()">Calculate GWA</button>
+
+    <div id="result" class="result-box" style="display:none;">
+      <p class="name" id="studentName"></p>
+      <div id="gradesList"></div>
+      <div class="highlight" id="gwaResult"></div>
+    </div>
+  </div>
+
+  <script>
+    function calculateGWA() {
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const subjects = ["science", "math", "english", "filipino", "ict", "pe"];
+      let grades = [];
+      let valid = true;
+
+      subjects.forEach((subj) => {
+        const val = parseFloat(document.getElementById(subj).value);
+        if (isNaN(val) || val < 0 || val > 100) {
+          valid = false;
+        }
+        grades.push(val);
+      });
+
+      if (!firstName || !lastName || !valid) {
+        alert("Please fill out all fields correctly (0-100 only).");
+        return;
+      }
+
+      const average = grades.reduce((a, b) => a + b, 0) / grades.length;
+      document.getElementById("result").style.display = "block";
+      document.getElementById("studentName").textContent = `Name: ${firstName} ${lastName}`;
+      document.getElementById("gradesList").innerHTML = `
+        Science: ${grades[0]}<br>
+        Math: ${grades[1]}<br>
+        English: ${grades[2]}<br>
+        Filipino: ${grades[3]}<br>
+        ICT: ${grades[4]}<br>
+        PE: ${grades[5]}
+      `;
+      document.getElementById("gwaResult").textContent =
+        `Your general weighted average is ${average.toFixed(2)} ✨`;
+    }
+  </script>
+</body>
+</html>
